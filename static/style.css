@@ -1,0 +1,54 @@
+
+body{
+    background: linear-gradient(
+        135deg,
+        #0f172a,
+        #1e293b
+    );
+    min-height: 100vh;
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.card{
+    border:none;
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+    background:rgba(255,255,255,0.08);
+    color:white;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.btn-primary{
+    background:#2563eb;
+    border:none;
+}
+
+.btn-success{
+    background:#10b981;
+    border:none;
+}
+
+.btn-danger{
+    background:#ef4444;
+    border:none;
+}
+
+.btn-dark{
+    background:#7c3aed;
+    border:none;
+}
+
+.table{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+}
+
+h1,h2,h3,h4,h5{
+    font-weight:700;
+}

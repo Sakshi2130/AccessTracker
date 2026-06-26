@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Activity History</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+    
+    <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+
+
+</head>
+
+<body>
+
+<div class="container mt-4">
+
+    <h2>
+        Activity History
+    </h2>
+
+    <table class="table table-bordered mt-4">
+
+        <tr>
+
+            <th>Activity</th>
+
+            <th>Time</th>
+
+        </tr>
+
+        {% for activity in activities %}
+
+        <tr>
+
+            <td>{{ activity[0] }}</td>
+
+            <td>{{ activity[1] }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <a href="/dashboard"
+       class="btn btn-secondary">
+
+        Back to Dashboard
+
+    </a>
+
+</div>
+
+</body>
+</html>

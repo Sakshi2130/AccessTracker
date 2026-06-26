@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+    
+    <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-4">
+
+    <h2>Admin Dashboard</h2>
+
+    <hr>
+
+    <div class="row">
+
+        <div class="col-md-4">
+            <div class="card shadow text-center">
+                <div class="card-body">
+                    <h5>Total Users</h5>
+                    <h2>{{ total_users }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow text-center">
+                <div class="card-body">
+                    <h5>Total Activities</h5>
+                    <h2>{{ total_activities }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow text-center">
+                <div class="card-body">
+                    <h5>Failed Login Users</h5>
+                    <h2>{{ failed_users }}</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <table class="table table-bordered table-striped">
+
+        <tr>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Last Login</th>
+            <th>Failed Attempts</th>
+        </tr>
+
+        {% for user in all_users %}
+
+        <tr>
+
+            <td>{{ user[0] }}</td>
+
+            <td>{{ user[1] }}</td>
+
+            <td>{{ user[2] }}</td>
+
+            <td>{{ user[3] }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <a href="/dashboard" class="btn btn-primary">
+        Back Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>
+

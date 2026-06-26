@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - AccessTracker</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+    
+    <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">      
+
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between">
+
+        <h2>
+            Welcome, {{ username }}
+        </h2>
+
+        <a href="/logout" class="btn btn-danger">
+            Logout
+        </a>
+
+    </div>
+
+    <hr>
+
+    <div class="row">
+
+        <div class="col-md-4">
+            <div class="card text-center shadow">
+                <div class="card-body">
+                    <h5>Total Users</h5>
+                    <h2>{{ total_users }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-center shadow">
+                <div class="card-body">
+                    <h5>Total Logins</h5>
+                    <h2>{{ total_logins }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-center shadow">
+                <div class="card-body">
+                    <h5>Total Activities</h5>
+                    <h2>{{ total_activities }}</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <a href="/profile" class="btn btn-primary">
+        My Profile
+    </a>
+
+    <a href="/activity" class="btn btn-success">
+        Activity History
+    </a>
+
+    <a href="/users" class="btn btn-secondary">
+        Users
+    </a>
+
+    {% if is_admin %}
+    <a href="/admin" class="btn btn-dark">
+        Admin Dashboard
+    </a>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
+
